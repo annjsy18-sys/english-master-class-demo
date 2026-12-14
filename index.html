@@ -344,9 +344,13 @@ a{color:inherit;text-decoration:none}
   function parseDate(raw){
     var s = String(raw || "").trim();
     if (!s) return null;
-    var m = s.match(/(\d{4})\s*[-\/.]\s*(\d{1,2})\s*[-\/.]\s*(\d{1,2})/);
+    var m = s.match(/(\d{4})\s*[-\/.]\s*(\d{1,2})\s*[-\/.]\s*(\d{1,2})/);   // 2026-12-15
     if (m) return { y:+m[1], m:+m[2], d:+m[3] };
-    m = s.match(/^(\d{1,2})\s*[-\/.]\s*(\d{1,2})$/);
+    m = s.match(/(\d{1,2})\s*[-\/.]\s*(\d{1,2})\s*[-\/.]\s*(\d{4})/);      // 12/15/2026
+    if (m) return { y:+m[3], m:+m[1], d:+m[2] };
+    m = s.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/);                          // 12월 15일
+    if (m) return { y:new Date().getFullYear(), m:+m[1], d:+m[2] };
+    m = s.match(/^(\d{1,2})\s*[-\/.]\s*(\d{1,2})$/);                         // 12/15
     if (m) return { y:new Date().getFullYear(), m:+m[1], d:+m[2] };
     return null;
   }

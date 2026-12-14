@@ -137,6 +137,13 @@ a{color:inherit;text-decoration:none}
 .file.disabled .file-ic{background:#eef2f8;color:#8fa0b8}
 .file.disabled .file-go{color:#8fa0b8}
 
+.lock{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:34px 22px 30px;text-align:center}
+.lock .ic{width:52px;height:52px;margin:0 auto 14px;border-radius:16px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center}
+.lock .ic svg{width:24px;height:24px}
+.lock h2{margin:0 0 7px;font-size:17px;font-weight:750;letter-spacing:-.02em}
+.lock p{margin:0 auto;max-width:330px;font-size:13.5px;color:var(--ink-3);line-height:1.65}
+.lock .btn{max-width:230px;margin:18px auto 0}
+.lock small{display:block;margin-top:14px;font-size:11.5px;color:#93a3ba}
 .empty{padding:26px 18px;text-align:center;border:1px dashed #d6e0ee;border-radius:var(--r-md);color:#8195ae;font-size:13px;background:#fbfdff}
 .empty strong{display:block;font-size:14px;color:#536a88;font-weight:650;margin-bottom:3px}
 
@@ -223,6 +230,8 @@ a{color:inherit;text-decoration:none}
   </div>
 
   <div class="chips" id="chips" role="group" aria-label="자료 구분"></div>
+
+  <section class="lock" id="lockPanel" hidden></section>
 
   <section class="block" id="blockVideo" data-cat="video" aria-labelledby="hVideo">
     <div class="block-head"><h2 id="hVideo"><span aria-hidden="true">🎥</span> 복습 영상 <span class="n" id="nVideo">0</span></h2><p>수업 내용을 영상으로 다시</p></div>
@@ -627,20 +636,21 @@ a{color:inherit;text-decoration:none}
       $("block" + k).hidden = !show(key);
     });
 
+    var lockPanel = $("lockPanel");
     if (locked){
-      var lockBox = '<div class="empty"><strong>' + esc(name) + ' 자료는 입장 코드가 필요해요</strong>' +
-        '선생님께 받은 4자리 숫자를 입력하면 바로 볼 수 있습니다.<br>' +
-        '<button class="btn primary" type="button" id="retryCode" style="max-width:180px;margin:14px auto 0">입장 코드 입력</button></div>';
-      $("listVideo").innerHTML = "";
-      $("listFlash").innerHTML = lockBox;
-      $("listFile").innerHTML = "";
-      $("blockVideo").hidden = true;
-      $("blockFile").hidden = true;
-      $("blockFlash").hidden = false;
+      lockPanel.hidden = false;
+      lockPanel.innerHTML =
+        '<div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.4"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"/></svg></div>' +
+        "<h2>" + esc(name) + " 자료는 입장 코드가 필요해요</h2>" +
+        "<p>선생님께 받은 4자리 숫자를 입력하면 복습 영상과 자료를 바로 볼 수 있습니다.</p>" +
+        '<button class="btn primary" type="button" id="retryCode">입장 코드 입력</button>' +
+        "<small>코드는 이 브라우저를 닫기 전까지 유지됩니다.</small>";
+      ["blockVideo", "blockFlash", "blockFile"].forEach(function(id){ $(id).hidden = true; });
       var r = $("retryCode");
       if (r) r.addEventListener("click", function(){ askCode(name); });
       return;
     }
+    lockPanel.hidden = true;
 
     renderVideos(items.filter(function(it){ return it.kind === "video"; }));
     renderFlash(items.filter(function(it){ return it.kind === "flash"; }));

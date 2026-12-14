@@ -683,7 +683,7 @@ a{color:inherit;text-decoration:none}
           "</span>" +
           '<span class="flash-cue">해석 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>' +
         "</button>" +
-        '<div class="flash-body"><div class="flash-inner"><div class="flash-pad">' +
+        '<div class="flash-body" aria-hidden="true"><div class="flash-inner"><div class="flash-pad">' +
           '<p class="ko">' + esc(p.ko).replace(/\n/g, "<br>") + "</p>" +
           (p.point ? '<p class="point"><b>출제 포인트</b>' + esc(p.point) + "</p>" : "") +
         "</div></div></div>" +
@@ -695,6 +695,8 @@ a{color:inherit;text-decoration:none}
         var card = btn.parentNode;
         var open = card.classList.toggle("open");
         btn.setAttribute("aria-expanded", open ? "true" : "false");
+        var fbody = card.querySelector(".flash-body");
+        if (fbody) fbody.setAttribute("aria-hidden", open ? "false" : "true");
         var cue = btn.querySelector(".flash-cue");
         if (cue) cue.firstChild.nodeValue = open ? "접기 " : "해석 ";
       });

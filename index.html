@@ -742,6 +742,9 @@ a{color:inherit;text-decoration:none}
     var hh = String(t.getHours()).padStart(2, "0");
     var mi = String(t.getMinutes()).padStart(2, "0");
     elStamp.textContent = (state.live ? "시트에서 " : "예시 자료 · ") + mm + "." + dd + " " + hh + ":" + mi + " 기준";
+    $("demoNote").textContent = state.live
+      ? "수업 자료는 선생님이 구글 시트에서 직접 올립니다."
+      : "지금은 예시 자료로 운영 중입니다.";
   }
 
   /* ===== 입장 코드 ===== */

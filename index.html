@@ -57,7 +57,7 @@ a{color:inherit;text-decoration:none}
 .tab{position:relative;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:14px;font-weight:600;white-space:nowrap;transition:.15s;flex:none}
 .tab:hover{border-color:var(--brand-line);color:var(--brand-dark)}
 .tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 14px -8px rgba(47,111,228,.9)}
-.tab .lock{width:13px;height:13px;opacity:.75}
+.tab .lock{width:13px;height:13px;flex:none;opacity:.75}
 .tab[aria-selected="true"] .lock{opacity:.95}
 
 /* ---------- layout ---------- */
@@ -137,13 +137,13 @@ a{color:inherit;text-decoration:none}
 .file.disabled .file-ic{background:#eef2f8;color:#8fa0b8}
 .file.disabled .file-go{color:#8fa0b8}
 
-.lock{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:34px 22px 30px;text-align:center}
-.lock .ic{width:52px;height:52px;margin:0 auto 14px;border-radius:16px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center}
-.lock .ic svg{width:24px;height:24px}
-.lock h2{margin:0 0 7px;font-size:17px;font-weight:750;letter-spacing:-.02em}
-.lock p{margin:0 auto;max-width:330px;font-size:13.5px;color:var(--ink-3);line-height:1.65}
-.lock .btn{max-width:230px;margin:18px auto 0}
-.lock small{display:block;margin-top:14px;font-size:11.5px;color:#93a3ba}
+.lockscreen{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:34px 22px 30px;text-align:center}
+.lockscreen .ic{width:52px;height:52px;margin:0 auto 14px;border-radius:16px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center}
+.lockscreen .ic svg{width:24px;height:24px}
+.lockscreen h2{margin:0 0 7px;font-size:17px;font-weight:750;letter-spacing:-.02em}
+.lockscreen p{margin:0 auto;max-width:330px;font-size:13.5px;color:var(--ink-3);line-height:1.65}
+.lockscreen .btn{max-width:230px;margin:18px auto 0}
+.lockscreen small{display:block;margin-top:14px;font-size:11.5px;color:#93a3ba}
 .empty{padding:26px 18px;text-align:center;border:1px dashed #d6e0ee;border-radius:var(--r-md);color:#8195ae;font-size:13px;background:#fbfdff}
 .empty strong{display:block;font-size:14px;color:#536a88;font-weight:650;margin-bottom:3px}
 
@@ -231,7 +231,7 @@ a{color:inherit;text-decoration:none}
 
   <div class="chips" id="chips" role="group" aria-label="자료 구분"></div>
 
-  <section class="lock" id="lockPanel" hidden></section>
+  <section class="lockscreen" id="lockPanel" hidden></section>
 
   <section class="block" id="blockVideo" data-cat="video" aria-labelledby="hVideo">
     <div class="block-head"><h2 id="hVideo"><span aria-hidden="true">🎥</span> 복습 영상 <span class="n" id="nVideo">0</span></h2><p>수업 내용을 영상으로 다시</p></div>
